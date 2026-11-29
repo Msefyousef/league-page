@@ -47,15 +47,16 @@ const getPodiums = async (previousSeasonID) => {
 			divisionArr.push(divisions[key]);
 		}
 
-		const finalsMatch = winnersData.filter(m => m.r == playoffRounds && m.t1_from.w)[0];
-		const champion = finalsMatch.w;
-		const second = finalsMatch.l;
-	
-		const runnersUpMatch = winnersData.filter(m => m.r == playoffRounds && m.t1_from.l)[0];
-		const third = runnersUpMatch.w;
+		const finalsMatch = winnersData.filter(m => m.r == playoffRounds && m.t1_from?.w)[0]
+			|| winnersData.filter(m => m.r == playoffRounds && (m.p == 1 || !m.p))[0];
+		const champion = finalsMatch?.w;
+		const second = finalsMatch?.l;
 
-		const toiletBowlMatch = losersData.filter(m => m.r == toiletRounds && (!m.t1_from || m.t1_from.w))[0];
-		const toilet = toiletBowlMatch.w
+		const runnersUpMatch = winnersData.filter(m => m.r == playoffRounds && (m.t1_from?.l || m.p == 3))[0];
+		const third = runnersUpMatch?.w;
+
+		const toiletBowlMatch = losersData.filter(m => m.r == toiletRounds && (!m.t1_from || m.t1_from?.w))[0];
+		const toilet = toiletBowlMatch?.w;
 
 		if(!champion) {
 			continue;
