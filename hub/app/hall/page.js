@@ -1,0 +1,69 @@
+import Image from 'next/image';
+
+export const metadata = { title: 'Hall of Kangaroos' };
+
+// Two eras, matching the trophy: the New Era legacy tags, then the NE2K Kangaroo plates.
+const legacy = [
+  { year: 2010, champ: 'Big Blue vs Dark Horse' },
+  { year: 2011, champ: 'Big Blue' },
+  { year: 2012, champ: 'Gucci' },
+  { year: 2013, champ: 'Khader' },
+  { year: 2014, champ: 'Pepi' },
+  { year: 2015, champ: 'Khader' },
+  { year: 2016, champ: 'Ablava' },
+  { year: 2017, champ: null },
+  { year: 2018, champ: null },
+];
+
+const kangaroo = [
+  { year: 2019, champ: 'Big Blue' },
+  { year: 2020, champ: 'Khader Mustafa', team: 'Diggs!!!' },
+  { year: 2021, champ: 'Tarik Kanan (TK)', team: 'Don Corleone' },
+  { year: 2022, champ: 'Damen Mustafa', team: 'Dame Time' },
+  { year: 2023, champ: null },
+  { year: 2024, champ: null },
+  { year: 2025, champ: null },
+];
+
+function Era({ title, note, rows }) {
+  return (
+    <section aria-label={title}>
+      <h2>{title}</h2>
+      <p className="muted">{note}</p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Season</th><th scope="col">Kangaroo</th><th scope="col">Team</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.year} className="champ-row">
+                <td>{r.year}</td>
+                <td className={r.champ ? '' : 'missing'}>{r.champ || 'Plate not entered yet'}</td>
+                <td className="muted">{r.team || ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export default function Hall() {
+  return (
+    <>
+      <section className="hero" style={{ gridTemplateColumns: 'auto 1fr' }}>
+        <Image className="hero-crest" src="/brand/new-era.png" alt="" width={160} height={160} />
+        <div>
+          <h1>Hall of Kangaroos</h1>
+          <p className="lede">Every champion takes the title of Kangaroo. The trophy has worn three forms; the plates from the first era now ride along as New Era legacy tags.</p>
+        </div>
+      </section>
+      <div className="hall">
+        <Era title="New Era legacy tags" note="The original trophy: silver football, rainbow base, engraved plates." rows={legacy} />
+        <Era title="The NE2K Kangaroo" note="After the Megatron takeover: black and purple graffiti, hand-lettered plates." rows={kangaroo} />
+      </div>
+    </>
+  );
+}
