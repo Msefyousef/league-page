@@ -35,3 +35,16 @@ export function Matchup({ pair }) {
     </div>
   );
 }
+
+export function Mgr({ m, link = true }) {
+  if (!m) return <span className="muted">Former manager</span>;
+  const inner = (
+    <span className="team-cell">
+      {m.avatar ? <img className="avatar" src={m.avatar} alt="" width={30} height={30} /> : <span className="avatar" />}
+      <span>{m.team}{m.team !== m.name && <span className="owner"> {m.name}</span>}</span>
+    </span>
+  );
+  return link ? <a className="mgr-link" href={`/nfif/managers/${m.id}`}>{inner}</a> : inner;
+}
+
+export const wk = (g) => `${g.season} week ${g.week}${g.kind === 'playoff' ? ' (playoffs)' : g.kind === 'consolation' ? ' (consolation)' : ''}`;

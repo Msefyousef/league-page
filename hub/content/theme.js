@@ -4,7 +4,7 @@
 export const seasons = {
   2026: {
     name: '2026',
-    tagline: 'Sixteen seasons in. Still no friends.',
+    tagline: 'Home of the Kangaroo, Malukee and Good Wins. NE2K, NFIF and Only Kangaroos under one roof, with every trade, title and trash-talk receipt on record.',
     accent: '#C9A063', // New Era bronze
     accentSoft: '#EADBB8',
     glow: 'rgba(201,160,99,0.18)',

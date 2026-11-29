@@ -1,4 +1,8 @@
 import Image from 'next/image';
+import { getHistory } from '@/lib/history';
+import { Mgr } from '../components';
+
+export const revalidate = 3600;
 
 export const metadata = { title: 'Hall of Kangaroos' };
 
@@ -50,7 +54,13 @@ function Era({ title, note, rows }) {
   );
 }
 
-export default function Hall() {
+export default async function Hall() {
+  let nfif = [];
+  let h = null;
+  try {
+    h = await getHistory();
+    nfif = h.seasons.filter((s) => s.champion);
+  } catch {}
   return (
     <>
       <section className="hero" style={{ gridTemplateColumns: 'auto 1fr' }}>
@@ -64,6 +74,22 @@ export default function Hall() {
         <Era title="New Era legacy tags" note="The original trophy: silver football, rainbow base, engraved plates." rows={legacy} />
         <Era title="The NE2K Kangaroo" note="After the Megatron takeover: black and purple graffiti, hand-lettered plates." rows={kangaroo} />
       </div>
+      {nfif.length > 0 && (
+        <section className="section" aria-labelledby="nfif-h">
+          <h2 id="nfif-h">NFIF Kangaroos</h2>
+          <p className="muted">Pulled straight from Sleeper's playoff brackets.</p>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Season</th><th scope="col">Kangaroo</th><th scope="col">Runner-up</th></tr></thead>
+              <tbody>
+                {nfif.map((s) => (
+                  <tr key={s.season} className="champ-row"><td>{s.season}</td><td><Mgr m={h.managers[s.champion]} /></td><td>{s.runnerUp ? <Mgr m={h.managers[s.runnerUp]} /> : ''}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </>
   );
 }

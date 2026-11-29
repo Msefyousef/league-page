@@ -19,6 +19,7 @@ const nav = [
   { href: '/tank-watch', label: 'Tank Watch', icon: '▼' },
   { href: '/rules', label: 'Rulebook', icon: '§' },
   { href: '/hall', label: 'Hall', icon: '★' },
+  { href: '/purge', label: 'Purge', icon: '✕' },
 ];
 
 export default function RootLayout({ children }) {
@@ -45,10 +46,10 @@ export default function RootLayout({ children }) {
             <span>The New Era</span>
           </Link>
           <nav className="topnav" aria-label="Main">
-            {nav.slice(1).map((n) => (
+            {nav.slice(1, 5).map((n) => (
               <Link key={n.href} href={n.href}>{n.label}</Link>
             ))}
-            <a href="/purge/index.html" className="purge-link">The Purge</a>
+            <Link href="/purge" className="purge-link">The Purge</Link>
           </nav>
         </header>
         <main id="main">{children}</main>

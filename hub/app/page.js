@@ -1,29 +1,39 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getNfif } from '@/lib/sleeper';
+import { getNfif, getPlayers, getTransactions } from '@/lib/sleeper';
+import { getHistory } from '@/lib/history';
+import { TxCard } from './nfif/tx';
 import { current, leagues } from '@/content/theme';
-import { Matchup, SleeperDown, TeamCell, fmt } from './components';
+import { Matchup, Mgr, SleeperDown, TeamCell, fmt } from './components';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export default async function Home() {
   let nfif = null;
   let error = null;
+  let tx = null;
+  let champ = null;
   try {
     nfif = await getNfif();
   } catch (e) {
     error = e.message;
   }
+  try {
+    const [t, players, h] = await Promise.all([getTransactions(2), getPlayers(), getHistory()]);
+    tx = { ...t, players };
+    const last = h.seasons.find((s) => s.champion);
+    if (last) champ = { season: last.season, m: h.managers[last.champion] };
+  } catch {}
 
   return (
     <>
       <section className="hero">
-        <div className="hero-year" aria-hidden="true">2010</div>
+        <div className="hero-year" aria-hidden="true">Kangaroo</div>
         <Image className="hero-crest" src="/brand/new-era.png" alt="The New Era crest" width={200} height={200} priority />
         <div>
           <h1>The New Era</h1>
           <div className="est">Fantasy football since 2010</div>
-          <p className="lede">{current.tagline} Every league in the family lives here: standings, Tank Watch, the rulebook, the Purge and the Hall of Kangaroos.</p>
+          <p className="lede">{current.tagline}</p>
         </div>
       </section>
 
@@ -87,11 +97,30 @@ export default async function Home() {
         </>
       )}
 
+      {(champ || tx) && (
+        <section className="section home-split" aria-label="Champion and latest moves">
+          {champ && (
+            <div className="champ-card">
+              <div className="muted">Reigning NFIF Kangaroo</div>
+              <div className="champ-year">{champ.season}</div>
+              <Mgr m={champ.m} />
+              <Link href="/nfif/records">Every champion</Link>
+            </div>
+          )}
+          {tx && (
+            <div className="latest">
+              <div className="section-head"><h2>Latest moves</h2><Link href="/nfif/transactions">All trades & waivers</Link></div>
+              {tx.tx.slice(0, 5).map((t) => <TxCard key={t.transaction_id} t={t} owner={tx.owner} players={tx.players} />)}
+            </div>
+          )}
+        </section>
+      )}
+
       <section className="section">
         <div className="purge-band">
           <h2>The Purge</h2>
           <p>The drum spins on its own at the set time. Nobody presses a button, and the result comes from public randomness anyone can check.</p>
-          <a href="/purge/index.html">Open the Purge Draw</a>
+          <Link href="/purge">Open the Purge Draw</Link>
         </div>
       </section>
     </>
