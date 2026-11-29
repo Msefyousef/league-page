@@ -1,6 +1,6 @@
 # New Era Fantasy Football: Master File
 
-**Last updated:** 2026-10-28. Maintained by Claude with Big Blue (Game Warden).
+**Last updated:** 2026-11-29. Maintained by Claude with Big Blue (Game Warden).
 
 **What this is.** The single source of truth for the New Era hub project. Read this file first in any new chat.
 
@@ -308,3 +308,17 @@ WhatsApp itself can't be automated (its API has no group access), so the app rep
 **Purge page:** the first version is built (`static/purge/index.html` on `new-era`, with a private preview artifact). The result comes from drand quicknet round 31,071,780 (11:00:00am ET on Nov 22). Waiting on the ball odds and the DNS fix. Next: restyle it with the neon stitched-mask look from the Instagram.
 
 **Claude next:** build the Purge drum on `new-era` and send a preview link, then the New Era home and Tank Watch.
+
+## 14. Updates (Nov 22, 2026)
+- **Draft order:** the whole NFIF draft order is now lowest potential points first, with standings ignored. Rulebook 31b is updated.
+- **Problem managers in week 10–11:** Robbie emptied his taxi squad and IR and started injured players. Ehmed had 2 empty lineup spots in week 11. Both police each other.
+- **Rule 34f adopted 11/22/26:** warnings are already used up. 1st offense costs the team's own 2nd-round pick and 2nd offense its own 1st. It covers lineup holes and roster gutting.
+- **Scheduled task "NFIF Monday Report"** (trig_01CUXwnbSHLkm5x1onD7YhSm): runs Mondays at 10:41am ET. It reports on all teams' lineups, adds and drops, points left on bench, gutting verdicts, and Tank Watch, plus a ready-to-paste message. The bot's name in the chat is the **AI Commissioner**.
+- **Scheduled task "NFIF Lineup Watch"** (trig_01Dabcy3U144TbT4iu5Rmofo): runs Sundays at 11:42am ET and checks all 10 NFIF lineups for empty slots, bye-week and OUT starters, and roster gutting. Pushes a report and a ready-to-paste WhatsApp message to Big Blue.
+- **WhatsApp:** Claude can't join the group. Big Blue posts what it drafts.
+
+## 15. Updates (Nov 29, 2026): domain is live
+- **nofriendsinfantasy.com is live** on Vercel with HTTPS. At Namecheap (Advanced DNS) the parking records were removed and replaced with `A @ → 76.76.21.21` and `CNAME www → cname.vercel-dns.com`. Both domains were added to the Vercel project `league-page`; `www` 308-redirects to the bare domain. This closes the DNS to-do in section 13 and the domain open question in section 11.
+- **nfifleague.com** is still attached to the Vercel project but isn't registered, so it doesn't resolve. Remove it from the project or re-buy it; Big Blue's call.
+- **Master branch:** Node pinned to 22.x (the same fix as `new-era`), and `leagueInfo.js` now points at the 2026 NFIF league (`1312083874368458752`). Production deploy `ee3e41b` built fine, and the site shows 2026 Week 12.
+- **Still on Big Blue:** the Yahoo developer key (into Vercel env vars, never chat), the Purge odds decision, and the missing champions.
