@@ -1,0 +1,99 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { getNfif } from '@/lib/sleeper';
+import { current, leagues } from '@/content/theme';
+import { Matchup, SleeperDown, TeamCell, fmt } from './components';
+
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  let nfif = null;
+  let error = null;
+  try {
+    nfif = await getNfif();
+  } catch (e) {
+    error = e.message;
+  }
+
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-year" aria-hidden="true">2010</div>
+        <Image className="hero-crest" src="/brand/new-era.png" alt="The New Era crest" width={200} height={200} priority />
+        <div>
+          <h1>The New Era</h1>
+          <div className="est">Fantasy football since 2010</div>
+          <p className="lede">{current.tagline} Every league in the family lives here: standings, Tank Watch, the rulebook, the Purge and the Hall of Kangaroos.</p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="leagues-h">
+        <div className="section-head"><h2 id="leagues-h">The leagues</h2></div>
+        <div className="leagues">
+          <Link href="/nfif" className="ticket live">
+            <Image className="logo" src="/brand/nfif.png" alt="" width={64} height={64} />
+            <h3>{leagues.nfif.name}</h3>
+            <div className="meta">{leagues.nfif.format} on Sleeper. Commissioner Khader.</div>
+            <div className="status">{nfif ? `Live, week ${nfif.week}` : 'Live'}</div>
+          </Link>
+          <div className="ticket">
+            <h3>{leagues.onlyKangaroos.name}</h3>
+            <div className="meta">{leagues.onlyKangaroos.format} on Yahoo. Commissioner Big Blue.</div>
+            <div className="status muted">Yahoo sync is being set up</div>
+          </div>
+          <div className="ticket resting">
+            <span className="lock">Locked</span>
+            <h3>{leagues.ne2k.name}</h3>
+            <div className="meta">{leagues.ne2k.format}. The Pen N&apos; Paper Gang is sitting out 2026.</div>
+            <div className="status">Coming back soon</div>
+          </div>
+        </div>
+      </section>
+
+      {error && <SleeperDown error={error} />}
+
+      {nfif && (
+        <>
+          <section className="section" aria-labelledby="week-h">
+            <div className="section-head">
+              <h2 id="week-h">NFIF, week {nfif.week}</h2>
+              <Link href="/nfif">Standings</Link>
+            </div>
+            {nfif.matchups.length ? (
+              <div className="matchups">
+                {nfif.matchups.map((pair, i) => <Matchup key={i} pair={pair} />)}
+              </div>
+            ) : (
+              <p className="notice">No matchups this week.</p>
+            )}
+          </section>
+
+          <section className="section" aria-labelledby="tank-h">
+            <div className="section-head">
+              <h2 id="tank-h">Tank Watch</h2>
+              <Link href="/tank-watch">Full draft order</Link>
+            </div>
+            <p className="muted" style={{ marginTop: -8 }}>Lowest potential points picks first (rule 31b). Standings don&apos;t matter.</p>
+            <div className="tank-top">
+              {nfif.tankOrder.slice(0, 4).map((t, i) => (
+                <div key={t.rosterId} className={`tank-card${i === 0 ? ' first' : ''}`}>
+                  <div className="pick">1.0{i + 1}</div>
+                  <div className="maxpf">{fmt(t.maxPf)}</div>
+                  <TeamCell team={t} />
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      <section className="section">
+        <div className="purge-band">
+          <h2>The Purge</h2>
+          <p>The drum spins on its own at the set time. Nobody presses a button, and the result comes from public randomness anyone can check.</p>
+          <a href="/purge/index.html">Open the Purge Draw</a>
+        </div>
+      </section>
+    </>
+  );
+}
