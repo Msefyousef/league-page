@@ -80,7 +80,7 @@ export default async function Rivalries({ searchParams }) {
               <tbody>
                 {[...r.list].reverse().map((g, i) => (
                   <tr key={i}>
-                    <td>{g.season} week {g.week}{g.kind !== 'regular' && <span className="tag">{g.kind === 'playoff' ? 'Playoffs' : 'Consolation'}</span>}</td>
+                    <td>{g.season} week {g.week}{g.kind !== 'regular' && <span className="tag">{g.kind === 'playoff' ? 'Playoffs' : g.kind === 'exhibition' ? 'Exhibition' : 'Consolation'}</span>}</td>
                     <td className={`num ${g.margin > 0 ? 'win' : ''}`}>{fmt(g.aPts)}</td>
                     <td className={`num ${g.margin < 0 ? 'win' : ''}`}>{fmt(g.bPts)}</td>
                     <td>{g.margin === 0 ? 'Tie' : g.margin > 0 ? A : B}</td>

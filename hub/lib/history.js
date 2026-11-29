@@ -57,6 +57,7 @@ export async function getHistory() {
 
     // Winners bracket: round r is played in week pStart + r - 1.
     const bracketPairs = new Set();
+    const bracketSeeded = Array.isArray(wb) && wb.some((m) => m.t1 && m.t2);
     for (const m of Array.isArray(wb) ? wb : []) {
       if (m.t1 && m.t2) bracketPairs.add(`${pStart + m.r - 1}:${Math.min(m.t1, m.t2)}-${Math.max(m.t1, m.t2)}`);
     }
@@ -100,7 +101,8 @@ export async function getHistory() {
         const [a, b] = pair;
         if (!a.points && !b.points) continue; // unplayed
         const key = `${week}:${Math.min(a.roster_id, b.roster_id)}-${Math.max(a.roster_id, b.roster_id)}`;
-        const kind = week < pStart ? 'regular' : bracketPairs.has(key) ? 'playoff' : 'consolation';
+        // A season whose bracket never got teams (the 2024 startup year) only played exhibition weeks.
+        const kind = week < pStart ? 'regular' : !bracketSeeded ? 'exhibition' : bracketPairs.has(key) ? 'playoff' : 'consolation';
         games.push({
           season,
           week,
@@ -147,7 +149,8 @@ export function careerTable({ managers, seasons, games }) {
     .sort((a, b) => b.titles - a.titles || b.w - a.w || b.pf - a.pf);
 }
 
-export function records({ games }) {
+export function records({ games: all }) {
+  const games = all.filter((g) => g.kind !== 'exhibition');
   const sides = games.flatMap((g) => [
     { ...g, me: g.a, op: g.b },
     { ...g, me: g.b, op: g.a },

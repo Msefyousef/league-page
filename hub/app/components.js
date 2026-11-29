@@ -47,4 +47,4 @@ export function Mgr({ m, link = true }) {
   return link ? <a className="mgr-link" href={`/nfif/managers/${m.id}`}>{inner}</a> : inner;
 }
 
-export const wk = (g) => `${g.season} week ${g.week}${g.kind === 'playoff' ? ' (playoffs)' : g.kind === 'consolation' ? ' (consolation)' : ''}`;
+export const wk = (g) => `${g.season} week ${g.week}${g.kind === 'playoff' ? ' (playoffs)' : g.kind === 'consolation' ? ' (consolation)' : g.kind === 'exhibition' ? ' (exhibition)' : ''}`;
