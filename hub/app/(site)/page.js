@@ -65,6 +65,7 @@ export default async function Home() {
 
       <section className="section era-story" aria-labelledby="story-h">
         <h2 id="story-h">The New Era</h2>
+        <Image className="field-art" src="/art/field.webp" alt="NEW ERA painted at midfield under stadium lights, with NE2K, NFIF and ONLY KANGAROOS across the 50-yard line" width={1600} height={900} sizes="(max-width: 1120px) 100vw, 1120px" />
         <div className="story-cols">
           <div className="prose">
             <p>It started in 2010 as one league and a lot of trash talk. NE2K was the original, the Pen N&apos; Paper Gang, and the New Era grew into the name for the whole family of leagues.</p>
