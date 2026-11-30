@@ -21,14 +21,15 @@ export default async function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-art" role="img" aria-label="The New Era crew in their jerseys with the original NE2K trophy" />
-        <Image className="hero-crest" src="/brand/new-era.png" alt="The New Era crest" width={200} height={200} priority />
-        <div>
+      <section className="hero2">
+        <div className="hero2-copy">
+          <Image className="hero2-crest" src="/brand/new-era.png" alt="The New Era crest" width={150} height={150} priority />
           <h1>The New Era</h1>
           <div className="est">Fantasy football since 2010</div>
           <p className="lede">{current.tagline}</p>
+          <a className="btn" href="#leagues">Pick your league</a>
         </div>
+        <div className="hero2-art" role="img" aria-label="The New Era crew in their jerseys with the original NE2K trophy" />
       </section>
 
       <section className="section" id="leagues" aria-labelledby="pick-h">
