@@ -1,5 +1,5 @@
 <!-- Source of truth for the New Era rulebook. Maintained by Claude with the Game Warden.
-Edit this file, then mirror changes to the Word copy only if needed. Last updated: 2026-10-28. -->
+Edit this file, then mirror changes to the Word copy only if needed. Last updated: 2026-11-22. -->
 
 # The New Era Fantasy Football League's Handbook
 
@@ -12,6 +12,10 @@ Edit this file, then mirror changes to the Word copy only if needed. Last update
 **NE2k**
 
 **NFIF**
+
+- *31b. –* The whole draft order is now decided by lowest potential points; standings don't matter (11/22/26)
+
+- *34f. –* Lineup Integrity and Roster Gutting: the AI Commissioner monitors all teams. 1st offense costs your own 2nd-round pick, 2nd offense your own 1st (11/22/26)
 
 - *35b. –* Poaching moves into the New Era app, now the official Poacher’s Post; 24 hours from the moment the poach is sent, with no active hours; the offered pick must come from one of the next two drafts (10/28/26)
 
@@ -1168,15 +1172,15 @@ In the ***second draft*** ***we will take our remaining 17 players. \*\****
 During the timespan between December and May, the **waiver wire will be locked**. (**Section 37**)
 
 ### 31b. Rookie/Yearly draft order
-The yearly draft order will be determined as follows:
+*Updated 11/22/26.*
 
-> **Picks 4 – 10:** *Overall standing, post playoffs and playoff consolation.*
+The **entire** yearly draft order is decided by potential points (**33a**) from the regular season, lowest first.
 
-**Picks 1 – 3:** *Potential point total from weeks 1-14 (regular season).*
-
-> Lowest scoring potential points from teams 10-7 in standings will be awarded first overall pick. (**33a**)
+> Lowest potential points gets the 1.01, second lowest gets the 1.02, and so on through the 1.10.
 >
-> 2<sup>nd</sup> lowest will receive the second pick, and so on.
+> Standings and playoff results do not matter. A team can make the finals, or even win the title, and still pick first if it has the lowest potential points.
+>
+> Gutting a roster lowers potential points. Leaving holes in a lineup does not. So empty lineups never help your draft position; they only hurt teams fighting for the playoffs.
 >
 ### 31c. Rookie draft
 \*more structure will be added here, probably in 2026 off-season.  
@@ -1322,25 +1326,30 @@ The theory behind this, is that we want to maintain the leagues competitiveness.
 >
 > In cases where an orphaned team requires additional appeal due to its condition, the Commissioner and GW may offer compensatory draft picks or other incentives to attract new candidates.
 >
-### 34f. Benching Players
+### 34f. Lineup Integrity and Roster Gutting (updated 11/22/26)
 >
-> I’m not very happy about this, but apparently its not allowed in this league. Here is a copy of what he had once implemented in NE2k, but Khader will ultimately have this updated.
-
-***\*\*\*\*Old rule that's deactivated. Leaving here in case needed\*\*\*\*\****
-
-**9/20/22**
-
-**🚨🚨🚨**
-
-> **Benching players has been unofficially banned in the league for a few years now, but now I'm going to enforce it.**
+> Warnings have already been given. Starting 11/22/26, the AI Commissioner monitors every NFIF team. It checks lineups before Sunday kickoff and sends a full report every Monday.
 >
-> **From now on, if you have an obvious starter on your bench, who has no rumors of injury or anything negative pertaining to his weeks status, than you will be punished.**
+> **Violations:**
 
-**1st time - You are warned and your team is locked.**
+- An empty starting spot.
 
-**2nd time - no warning and your team is locked**
+- A starter who is OUT, on bye, or on IR when the manager had an open IR spot, a healthy bench player, or a waiver option.
 
-**3rd time - 15 faab deducted each time its mentioned**
+- **Roster gutting:** dropping or dumping starting-caliber players, emptying IR/taxi, or filling the roster with obvious non-contributors to lower potential points (**31b, 33a, 9d**).
+
+> Late news the manager couldn't reasonably react to is not a violation.
+>
+> **Penalties (per season):**
+
+1.  **1st offense:** the team forfeits **its own 2nd-round pick** in the next rookie draft.
+
+2.  **2nd offense and after:** the team forfeits **its own 1st-round pick** in the next rookie draft.
+
+> Penalties come from the team's **own** picks, never picks acquired by trade. If the team has already traded away its own pick in that round, it forfeits its own pick in the same round of the following draft.
+>
+> The AI Commissioner flags violations. The Game Warden or the Commissioner confirms them and applies the penalty. Managers don't need to police each other; send a screenshot to the Commissioner or Game Warden instead.
+>
 ## 35. Trades
 
 For *trade review, trade deadline, and contingent trades* refer to **section 13**
