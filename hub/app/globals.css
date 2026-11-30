@@ -479,3 +479,14 @@ td.loss { color: var(--purge); }
 .league-off.flagship { border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-style: solid; }
 .league-off.flagship b { font-family: var(--display); font-size: 26px; opacity: 1; }
 html { scroll-padding-top: 90px; }
+
+/* Art */
+.ne2k-logo { width: 150px; height: auto; filter: drop-shadow(0 0 1px #b9a4e8) drop-shadow(0 0 14px rgba(140,110,220,.35)); margin-bottom: 4px; }
+.field-art { width: 100%; height: auto; border-radius: 18px; margin: 4px 0 22px; border: 1px solid var(--line); }
+.friend-card { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 16px; background: var(--field); border: 1.5px solid var(--line); color: var(--text); text-decoration: none; }
+.friend-card:hover { border-color: var(--accent); }
+.friend-card .btn { flex: none; }
+.era-art { width: 100%; max-width: 240px; height: auto; border-radius: 16px; display: block; margin: 0 auto 16px; background: #e9e9ee; }
+.art-head { position: relative; }
+.head-art { float: right; width: 110px; height: 110px; border-radius: 16px; margin-left: 16px; }
+@media (min-width: 760px) { .head-art { width: 140px; height: 140px; } }

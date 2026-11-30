@@ -49,8 +49,9 @@ export default async function Home() {
         </Link>
         <div className="league-small">
           <div className="league-off flagship">
+            <Image className="ne2k-logo" src="/brand/ne2k.webp" alt="NE2K" width={180} height={111} />
             <span className="status-tag">The flagship</span>
-            <b>NE2K</b>
+            <b className="sr">NE2K</b>
             <span className="muted">Where it all started: the original redraft league, the Pen N&apos; Paper Gang. Sitting out 2026 and coming back.</span>
           </div>
           <div className="league-off">
@@ -64,6 +65,7 @@ export default async function Home() {
 
       <section className="section era-story" aria-labelledby="story-h">
         <h2 id="story-h">The New Era</h2>
+        <Image className="field-art" src="/art/field.webp" alt="New Era, NE2K and NFIF painted on a football field" width={1200} height={673} />
         <div className="story-cols">
           <div className="prose">
             <p>It started in 2010 as one league and a lot of trash talk. NE2K was the original, the Pen N&apos; Paper Gang, and the New Era grew into the name for the whole family of leagues.</p>
@@ -76,6 +78,18 @@ export default async function Home() {
             <span className="btn ghost">Open Instagram</span>
           </a>
         </div>
+      </section>
+
+      <section className="section" aria-labelledby="friends-h">
+        <h2 id="friends-h">Friends of the league</h2>
+        <a className="friend-card" href="https://fantasy-league-lens.netlify.app/" target="_blank" rel="noreferrer">
+          <span className="card-icon" aria-hidden="true">🦅</span>
+          <span className="card-text">
+            <b>EagleEye Fantasy</b>
+            <small>Built by one of our own. Follow every team you have across Sleeper, Yahoo and ESPN in one place, with live plays and alerts.</small>
+          </span>
+          <span className="btn ghost">Try it</span>
+        </a>
       </section>
 
       <section className="section" aria-labelledby="all-h">

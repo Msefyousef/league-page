@@ -32,9 +32,10 @@ const kangaroo = [
   { year: 2025, champ: null, note: 'Scandal. The league broke up; no Kangaroo crowned.' },
 ];
 
-function Era({ title, note, rows }) {
+function Era({ title, note, rows, art }) {
   return (
-    <section aria-label={title}>
+    <section aria-label={title} className="era">
+      {art && <Image className="era-art" src={art} alt="" width={300} height={450} />}
       <h2>{title}</h2>
       <p className="muted">{note}</p>
       <div className="table-wrap">
@@ -74,8 +75,8 @@ export default async function Hall() {
         </div>
       </section>
       <div className="hall">
-        <Era title="New Era legacy tags" note="The original trophy: silver football, rainbow base, engraved plates." rows={legacy} />
-        <Era title="The NE2K Kangaroo" note="After the Megatron takeover: black and purple graffiti, hand-lettered plates." rows={kangaroo} />
+        <Era title="New Era legacy tags" note="The original trophy: silver football, rainbow base, engraved plates." rows={legacy} art="/art/trophy-original.webp" />
+        <Era title="The NE2K Kangaroo" note="After the Megatron takeover: black and purple graffiti, hand-lettered plates." rows={kangaroo} art="/art/trophy-kangaroo.webp" />
         <Era title="Only Kangaroos" note="The guillotine league on Yahoo: last team standing takes it." rows={onlyKangaroos} />
       </div>
       {nfif.length > 0 && (

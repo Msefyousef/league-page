@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { getPlayers, getTransactions } from '@/lib/sleeper';
 import { SleeperDown } from '@/app/components';
 import { TxCard } from '@/app/nfif/tx';
@@ -23,7 +24,8 @@ export default async function Activity() {
   };
   return (
     <>
-      <section className="section page-head">
+      <section className="section page-head art-head">
+        <Image className="head-art" src="/art/breaking-news.webp" alt="" width={140} height={140} />
         <h1>Trades &amp; moves</h1>
         <p className="lede">Every completed move this season, newest first.</p>
         <ActivityFilter total={data.tx.length} />

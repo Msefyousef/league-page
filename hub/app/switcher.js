@@ -29,8 +29,8 @@ export function LeagueSwitcher({ current }) {
           <span><b>Only Kangaroos</b><small>Coming soon</small></span>
         </span>
         <span className="off">
-          <span className="dot" />
-          <span><b>NE2K</b><small>Resting in 2026</small></span>
+          <Image src="/brand/ne2k.webp" alt="" width={36} height={22} style={{ objectFit: 'contain' }} />
+          <span><b>NE2K</b><small>The flagship, resting in 2026</small></span>
         </span>
       </div>
     </details>
