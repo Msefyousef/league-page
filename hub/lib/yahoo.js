@@ -64,7 +64,10 @@ export async function yahoo(path, revalidate = 600) {
     headers: { Authorization: `Bearer ${token}` },
     next: { revalidate },
   });
-  if (!res.ok) throw new Error(`Yahoo answered ${res.status} for ${path}`);
+  if (!res.ok) {
+    const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 240);
+    throw new Error(`Yahoo answered ${res.status}: ${body}`);
+  }
   return res.json();
 }
 
