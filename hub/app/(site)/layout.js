@@ -18,7 +18,6 @@ export default function SiteLayout({ children }) {
           <NavLink href="/" exact>Home</NavLink>
           <NavLink href="/rules">Rulebook</NavLink>
           <NavLink href="/hall">Hall of Kangaroos</NavLink>
-          <NavLink href="/gallery">Gallery</NavLink>
           <NavLink href="/purge" className="purge-link">The Purge</NavLink>
         </nav>
       </header>
