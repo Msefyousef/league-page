@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { getScoring } from '@/lib/extra';
+
+export const revalidate = 3600;
 
 export const metadata = { title: 'NFIF league rules' };
 
@@ -36,7 +39,11 @@ const rules = [
   },
 ];
 
-export default function NfifRules() {
+export default async function NfifRules() {
+  let scoring = null;
+  try {
+    scoring = await getScoring();
+  } catch {}
   return (
     <>
       <section className="section page-head">
@@ -53,6 +60,24 @@ export default function NfifRules() {
           </article>
         ))}
       </div>
+      {scoring && (
+        <section className="section" aria-labelledby="sc-h">
+          <h2 id="sc-h">Scoring, straight from Sleeper</h2>
+          <p className="muted">This is what Sleeper is actually using in {scoring.season}. It updates on its own whenever the settings change.</p>
+          <div className="score-groups">
+            {scoring.groups.map(([name, rows]) => (
+              <div key={name} className="score-card">
+                <h3>{name}{name.startsWith('Defensive players') && <span className="temp-tag">{scoring.season} temporary scoring</span>}</h3>
+                <ul>
+                  {rows.map((r) => (
+                    <li key={r.key}><span>{r.label}</span><b>{r.pts > 0 ? '+' : ''}{r.pts}</b></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

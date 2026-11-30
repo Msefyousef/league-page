@@ -1,5 +1,8 @@
 import { getHistory, rivalry } from '@/lib/history';
 import { Mgr, SleeperDown, fmt } from '@/app/components';
+import { getPlayers } from '@/lib/sleeper';
+import { getAllTrades } from '@/lib/extra';
+import { HistoryTrade } from '@/app/trade';
 
 export const revalidate = 3600;
 export const metadata = { title: 'NFIF rivalries' };
@@ -47,6 +50,12 @@ export default async function Rivalries({ searchParams }) {
   const b = ids.includes(sp.b) && sp.b !== a ? sp.b : ids.find((x) => x !== a);
   const r = rivalry(h, a, b);
   const A = h.managers[a]?.team, B = h.managers[b]?.team;
+  let deals = [], players = {};
+  try {
+    const [tr, p] = await Promise.all([getAllTrades(), getPlayers()]);
+    players = p;
+    deals = tr.filter((t) => t.sides.some((x) => x.userId === a) && t.sides.some((x) => x.userId === b));
+  } catch {}
 
   return (
     <>
@@ -92,6 +101,11 @@ export default async function Rivalries({ searchParams }) {
           </div>
         </section>
       )}
+
+      <section className="section" aria-labelledby="deal-h">
+        <h2 id="deal-h">Trades between them ({deals.length})</h2>
+        {deals.length ? deals.map((t) => <HistoryTrade key={t.id} t={t} managers={h.managers} players={players} />) : <p className="notice">These two have never traded. No friends in fantasy.</p>}
+      </section>
 
       <section className="section" aria-labelledby="grid-h">
         <h2 id="grid-h">Head-to-head grid</h2>
