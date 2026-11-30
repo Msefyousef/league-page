@@ -31,7 +31,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="pick-h">
+      <section className="section" id="leagues" aria-labelledby="pick-h">
         <h2 id="pick-h">Pick your league</h2>
         <Link href="/nfif" className="league-main">
           <Image src="/brand/nfif.png" alt="" width={120} height={120} />
@@ -48,16 +48,17 @@ export default async function Home() {
           <span className="btn big">Enter NFIF</span>
         </Link>
         <div className="league-small">
+          <div className="league-off flagship">
+            <span className="status-tag">The flagship</span>
+            <b>NE2K</b>
+            <span className="muted">Where it all started: the original redraft league, the Pen N&apos; Paper Gang. Sitting out 2026 and coming back.</span>
+          </div>
           <div className="league-off">
             <b>Only Kangaroos</b>
             <span className="muted">Guillotine, 18 teams on Yahoo</span>
             <span className="status-tag">Coming soon</span>
           </div>
-          <div className="league-off">
-            <b>NE2K</b>
-            <span className="muted">The original redraft league, the Pen N&apos; Paper Gang</span>
-            <span className="status-tag">Resting in 2026</span>
-          </div>
+
         </div>
       </section>
 

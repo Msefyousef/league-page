@@ -3,7 +3,7 @@ import { LeagueSwitcher } from '@/app/switcher';
 
 const tabs = [
   { href: '/', label: 'Home', icon: 'home', exact: true },
-  { href: '/nfif', label: 'NFIF', icon: 'crown' },
+  { href: '/#leagues', label: 'Leagues', icon: 'crown' },
   { href: '/rules', label: 'Rulebook', icon: 'book' },
   { href: '/hall', label: 'Hall', icon: 'star' },
   { href: '/purge', label: 'Purge', icon: 'mask' },
@@ -16,7 +16,6 @@ export default function SiteLayout({ children }) {
         <LeagueSwitcher current="home" />
         <nav className="topnav" aria-label="Main">
           <NavLink href="/" exact>Home</NavLink>
-          <NavLink href="/nfif" className="enter">Enter NFIF</NavLink>
           <NavLink href="/rules">Rulebook</NavLink>
           <NavLink href="/hall">Hall of Kangaroos</NavLink>
           <NavLink href="/purge" className="purge-link">The Purge</NavLink>

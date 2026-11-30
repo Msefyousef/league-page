@@ -475,3 +475,7 @@ td.loss { color: var(--purge); }
   .switcher-text b { font-size: 20px; }
   .leaguenav { top: 73px; }
 }
+
+.league-off.flagship { border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-style: solid; }
+.league-off.flagship b { font-family: var(--display); font-size: 26px; opacity: 1; }
+html { scroll-padding-top: 90px; }
