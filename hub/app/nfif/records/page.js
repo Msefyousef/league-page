@@ -1,5 +1,5 @@
 import { careerTable, getHistory, records } from '@/lib/history';
-import { Mgr, SleeperDown, fmt, wk } from '../../components';
+import { Mgr, SleeperDown, fmt, wk } from '@/app/components';
 
 export const revalidate = 3600;
 export const metadata = { title: 'NFIF records' };

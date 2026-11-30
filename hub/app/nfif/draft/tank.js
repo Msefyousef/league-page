@@ -1,8 +1,6 @@
 import { getNfif } from '@/lib/sleeper';
-import { SleeperDown, TeamCell, fmt } from '../components';
+import { SleeperDown, TeamCell, fmt } from '@/app/components';
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Tank Watch' };
 
 export default async function TankWatch() {
   let d = null;
@@ -16,7 +14,7 @@ export default async function TankWatch() {
   return (
     <>
       <section className="section">
-        <h1>Tank Watch</h1>
+        <h2>Tank Watch: who picks first</h2>
         <p className="lede">
           The whole NFIF rookie draft order goes by lowest potential points: the best lineup each team could have set, every week.
           Empty lineup slots don&apos;t move you up this list. Gutting your roster does, and rule 34f costs picks for it.
@@ -28,7 +26,7 @@ export default async function TankWatch() {
       {d && (
         <section className="section" aria-labelledby="order-h">
           <div className="section-head">
-            <h2 id="order-h">Projected 2027 rookie draft order</h2>
+            <h3 id="order-h">Projected 2027 rookie draft order</h3>
             <span className="muted">As of week {d.week}</span>
           </div>
           <div className="table-wrap">

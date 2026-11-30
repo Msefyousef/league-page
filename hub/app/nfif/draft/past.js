@@ -1,17 +1,16 @@
 import { getDrafts } from '@/lib/sleeper';
-import { SleeperDown } from '../../components';
+import { SleeperDown } from '@/app/components';
 
-export const revalidate = 86400;
-export const metadata = { title: 'NFIF drafts' };
 
 const label = (d) => {
   const r = d.settings?.rounds;
-  if (r >= 20) return `${d.season} startup draft`;
+  if (r >= 20) return 'Startup draft (Dec 2024)';
   if (r <= 5) return `${d.season} rookie draft`;
+  if (d.season === '2024') return 'Startup rookie draft (Dec 2024)';
   return `${d.season} draft`;
 };
 
-export default async function Drafts({ searchParams }) {
+export default async function PastDrafts({ searchParams }) {
   const sp = (await searchParams) || {};
   let drafts;
   try {
@@ -28,7 +27,7 @@ export default async function Drafts({ searchParams }) {
   return (
     <>
       <section className="section">
-        <h1>Drafts</h1>
+        <h2>Past drafts</h2>
         <p className="lede">Every NFIF draft on Sleeper, pick by pick.</p>
         <nav className="toc" aria-label="Choose a draft">
           {drafts.map((d) => (
@@ -37,7 +36,7 @@ export default async function Drafts({ searchParams }) {
         </nav>
       </section>
       <section className="section" aria-label={label(pick)}>
-        <h2>{label(pick)}</h2>
+        <h3>{label(pick)}</h3>
         {Object.entries(rounds).map(([r, picks]) => (
           <details key={r} className="round" open={Number(r) <= 3}>
             <summary>Round {r}</summary>

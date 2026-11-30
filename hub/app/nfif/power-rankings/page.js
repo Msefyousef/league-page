@@ -1,6 +1,6 @@
 import { getNfif } from '@/lib/sleeper';
 import { getHistory } from '@/lib/history';
-import { SleeperDown, TeamCell, fmt } from '../../components';
+import { SleeperDown, TeamCell, fmt } from '@/app/components';
 
 export const revalidate = 600;
 export const metadata = { title: 'NFIF power rankings' };

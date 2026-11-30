@@ -25,6 +25,7 @@ export async function getNfif() {
     const s = r.settings || {};
     return {
       rosterId: r.roster_id,
+      userId: r.owner_id,
       owner: u.display_name || 'Open team',
       team: u.metadata?.team_name || u.display_name || `Team ${r.roster_id}`,
       avatar: u.avatar ? `https://sleepercdn.com/avatars/thumbs/${u.avatar}` : null,
@@ -56,6 +57,7 @@ export async function getNfif() {
     week,
     leagueName: league.name,
     tradeDeadline: league.settings?.trade_deadline,
+    playoffTeams: league.settings?.playoff_teams || 6,
     standings,
     tankOrder,
     matchups,
@@ -154,4 +156,50 @@ export async function getDrafts() {
       .map(async (d) => ({ ...d, picks: await get(`/draft/${d.draft_id}/picks`, 86400).catch(() => []) }))
   );
   return withPicks.sort((a, b) => Number(b.season) - Number(a.season) || (b.start_time || 0) - (a.start_time || 0));
+}
+
+export async function getWeek(weekIn) {
+  const [state, league, users, rosters] = await Promise.all([
+    get('/state/nfl', 600),
+    get(`/league/${NFIF_ID}`),
+    get(`/league/${NFIF_ID}/users`),
+    get(`/league/${NFIF_ID}/rosters`),
+  ]);
+  const current = Math.max(1, Math.min(state.week || 1, 18));
+  const week = Math.max(1, Math.min(Number(weekIn) || current, 18));
+  const rows = await get(`/league/${NFIF_ID}/matchups/${week}`, week >= current ? 120 : 86400).catch(() => []);
+  const team = {};
+  for (const r of rosters) {
+    const u = users.find((x) => x.user_id === r.owner_id) || {};
+    team[r.roster_id] = {
+      rosterId: r.roster_id,
+      userId: r.owner_id,
+      team: u.metadata?.team_name || u.display_name || `Team ${r.roster_id}`,
+      owner: u.display_name,
+      avatar: u.avatar ? `https://sleepercdn.com/avatars/thumbs/${u.avatar}` : null,
+    };
+  }
+  const groups = {};
+  for (const m of rows) {
+    if (!m.matchup_id) continue;
+    (groups[m.matchup_id] ||= []).push({
+      team: team[m.roster_id],
+      points: m.points || 0,
+      starters: (m.starters || []).map((id, i) => ({ id, pts: (m.starters_points || [])[i] || 0 })),
+      bench: (m.players || []).filter((p) => !(m.starters || []).includes(p)).map((id) => ({ id, pts: m.players_points?.[id] || 0 })),
+    });
+  }
+  let bracket = [];
+  const pStart = league.settings?.playoff_week_start || 15;
+  if (week >= pStart) bracket = await get(`/league/${NFIF_ID}/winners_bracket`, 300).catch(() => []);
+  return {
+    week,
+    current,
+    lastScored: league.settings?.last_scored_leg || 0,
+    pStart,
+    slots: league.roster_positions.filter((s) => s !== 'BN'),
+    matchups: Object.values(groups).filter((g) => g.length === 2),
+    bracket,
+    team,
+  };
 }

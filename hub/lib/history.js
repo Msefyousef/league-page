@@ -39,6 +39,11 @@ export async function getHistory() {
       get(`/league/${league.league_id}/winners_bracket`, ttl).catch(() => []),
     ]);
 
+    // NFIF's first real season was 2025. Sleeper keeps a 2024 league only because the
+    // startup draft happened in December 2024, so skip any finished season with no playoff bracket.
+    const seeded = Array.isArray(wb) && wb.some((m) => m.t1 && m.t2);
+    if (league.status === 'complete' && !seeded) continue;
+
     for (const u of users) {
       if (!managers[u.user_id]) {
         managers[u.user_id] = {

@@ -1,8 +1,8 @@
 import { getPlayers, getRosters } from '@/lib/sleeper';
-import { SleeperDown, TeamCell } from '../../components';
+import { SleeperDown, TeamCell } from '@/app/components';
 
 export const revalidate = 600;
-export const metadata = { title: 'NFIF rosters' };
+export const metadata = { title: 'NFIF teams' };
 
 const ORDER = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'DL', 'DE', 'DT', 'LB', 'DB', 'CB', 'S'];
 const IDP = new Set(['DL', 'DE', 'DT', 'LB', 'DB', 'CB', 'S']);
@@ -30,8 +30,8 @@ export default async function Rosters() {
   return (
     <>
       <section className="section">
-        <h1>Rosters</h1>
-        <p className="lede">Every NFIF roster, grouped by position. Ages help with the dynasty math. IR and taxi squads are listed separately.</p>
+        <h1>Teams</h1>
+        <p className="lede">Tap a team to open its roster. Ages help with the dynasty math; IR and taxi squads are listed separately.</p>
       </section>
       <div className="roster-grid">
         {rosters.map((r) => {
@@ -46,9 +46,10 @@ export default async function Rosters() {
             <details key={r.rosterId} className="roster" open={false}>
               <summary>
                 <TeamCell team={r} />
-                <span className="muted">{r.record}, {r.players.length} players</span>
+                <span className="muted">{r.record}, {r.players.length} players <span className="chev-inline" aria-hidden="true">›</span></span>
               </summary>
               <div className="roster-body">
+                <a className="btn ghost" href={`/nfif/managers/${r.userId}`}>Manager page and history</a>
                 <h3>Offense</h3>
                 <ul className="plist">{off.map((p) => <Line key={p} id={p} players={players} tag={r.starters.includes(p) ? 'Starting' : null} />)}</ul>
                 <h3>Defense (IDP)</h3>

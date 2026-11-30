@@ -1,5 +1,5 @@
 import { getHistory, rivalry } from '@/lib/history';
-import { Mgr, SleeperDown, fmt } from '../../components';
+import { Mgr, SleeperDown, fmt } from '@/app/components';
 
 export const revalidate = 3600;
 export const metadata = { title: 'NFIF rivalries' };

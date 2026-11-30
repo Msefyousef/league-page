@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { notFound } from 'next/navigation';
 import { careerTable, getHistory, rivalry } from '@/lib/history';
-import { Mgr, SleeperDown, fmt, wk } from '../../../components';
+import { Mgr, SleeperDown, fmt, wk } from '@/app/components';
 
 export const revalidate = 3600;
 

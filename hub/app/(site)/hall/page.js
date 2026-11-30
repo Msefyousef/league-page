@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { getHistory } from '@/lib/history';
-import { Mgr } from '../components';
+import { Mgr } from '@/app/components';
 
 export const revalidate = 3600;
 

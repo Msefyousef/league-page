@@ -48,3 +48,40 @@ export function Mgr({ m, link = true }) {
 }
 
 export const wk = (g) => `${g.season} week ${g.week}${g.kind === 'playoff' ? ' (playoffs)' : g.kind === 'consolation' ? ' (consolation)' : g.kind === 'exhibition' ? ' (exhibition)' : ''}`;
+
+// Big tappable section card: icon, title, one line of description, chevron. The whole card is the link.
+export function SectionCards({ items }) {
+  return (
+    <div className="cards">
+      {items.map((c) => (
+        <a key={c.href} href={c.href} className="card-link">
+          <span className="card-icon" aria-hidden="true">{c.emoji}</span>
+          <span className="card-text">
+            <b>{c.title}</b>
+            <small>{c.desc}</small>
+          </span>
+          <svg className="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export const NFIF_SECTIONS = [
+  { href: '/nfif/matchups', emoji: '🆚', title: 'This Week', desc: 'Every matchup and score, any week, with full lineups' },
+  { href: '/nfif/standings', emoji: '📊', title: 'Standings', desc: 'Records, points, potential points and streaks' },
+  { href: '/nfif/power-rankings', emoji: '⚡', title: 'Power rankings', desc: "Who's actually good right now" },
+  { href: '/nfif/teams', emoji: '🦘', title: 'Teams', desc: 'Every roster with ages, injuries, IR and taxi squad' },
+  { href: '/nfif/activity', emoji: '🔁', title: 'Trades & Moves', desc: 'Every trade, waiver claim, add and drop' },
+  { href: '/nfif/draft', emoji: '🎯', title: 'Draft & Tank Watch', desc: 'Who picks first in 2027, plus every past draft' },
+  { href: '/nfif/rivalries', emoji: '🥊', title: 'Rivalries', desc: 'Any two managers, their whole head-to-head history' },
+  { href: '/nfif/history', emoji: '🏆', title: 'History', desc: 'Champions, the record book and manager careers' },
+  { href: '/nfif/rules', emoji: '📜', title: 'League Rules', desc: 'NFIF rulings, draft order and lineup rules' },
+];
+
+export const GLOBAL_SECTIONS = [
+  { href: '/', emoji: '🏠', title: 'New Era home', desc: 'Pick a different league' },
+  { href: '/rules', emoji: '📖', title: 'Rulebook', desc: 'The official New Era handbook, all leagues' },
+  { href: '/hall', emoji: '⭐', title: 'Hall of Kangaroos', desc: 'Every champion since 2010' },
+  { href: '/purge', emoji: '🎭', title: 'The Purge', desc: 'The live drum draw' },
+];
