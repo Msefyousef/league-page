@@ -53,11 +53,16 @@ export async function POST(req) {
         messages: [{ role: 'user', content: q }],
       }),
     });
-    if (!res.ok) throw new Error(`Anthropic ${res.status}`);
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      console.error('AI Commissioner: Anthropic', res.status, body.slice(0, 300));
+      throw new Error(`Anthropic ${res.status}`);
+    }
     const data = await res.json();
     const answer = (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim();
     return Response.json({ mode: 'ai', answer, matches });
-  } catch {
+  } catch (e) {
+    console.error('AI Commissioner failed:', e.message);
     return Response.json({ mode: 'search', matches, note: 'The AI Commissioner is offline right now, so here are the closest rulebook sections.' });
   }
 }
