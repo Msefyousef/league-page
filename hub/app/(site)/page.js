@@ -22,7 +22,7 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-year" aria-hidden="true">Kangaroo</div>
+        <div className="hero-art" role="img" aria-label="The New Era crew in their jerseys with the original NE2K trophy" />
         <Image className="hero-crest" src="/brand/new-era.png" alt="The New Era crest" width={200} height={200} priority />
         <div>
           <h1>The New Era</h1>
@@ -30,10 +30,6 @@ export default async function Home() {
           <p className="lede">{current.tagline}</p>
         </div>
       </section>
-
-      <figure className="crew">
-        <Image src="/art/crew.webp" alt="The New Era crew in their jerseys, lined up with the original NE2K trophy and the No Friends in Fantasy sign" width={1600} height={1200} sizes="(max-width: 1120px) 100vw, 1120px" />
-      </figure>
 
       <section className="section" id="leagues" aria-labelledby="pick-h">
         <h2 id="pick-h">Pick your league</h2>
@@ -69,7 +65,6 @@ export default async function Home() {
 
       <section className="section era-story" aria-labelledby="story-h">
         <h2 id="story-h">The New Era</h2>
-        <Image className="field-art" src="/art/field.webp" alt="New Era, NE2K and NFIF painted on a football field" width={1200} height={673} />
         <div className="story-cols">
           <div className="prose">
             <p>It started in 2010 as one league and a lot of trash talk. NE2K was the original, the Pen N&apos; Paper Gang, and the New Era grew into the name for the whole family of leagues.</p>
@@ -84,14 +79,15 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section show-card" aria-labelledby="show-h">
+      <a className="section show-card" href="https://music.youtube.com/playlist?list=PLepKZ2k_49-vRxpMqKn9-5Iz033Zkf_WY" target="_blank" rel="noreferrer" aria-labelledby="show-h">
         <Image src="/art/show-logo.webp" alt="" width={280} height={258} />
         <div>
           <span className="muted small">From the archives</span>
           <h2 id="show-h">The No Friends Fantasy Football Show</h2>
           <p className="muted">Big Blue (#80) and Fuzz (#5) ran it for a few episodes. Short run, long memory: some of those calls are still aging like fine wine years later.</p>
+          <span className="btn ghost">Listen on YouTube Music</span>
         </div>
-      </section>
+      </a>
 
       <section className="section" aria-labelledby="friends-h">
         <h2 id="friends-h">Friends of the league</h2>
