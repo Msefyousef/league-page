@@ -572,3 +572,12 @@ html, body { overflow-x: clip; }
 @media (min-width: 860px) {
   .hero > .hero-art { width: auto; aspect-ratio: 4 / 3; max-width: 82vw; background-size: cover; background-position: center; }
 }
+/* Hero v4: text and crew art share the same band, side by side */
+@media (min-width: 860px) {
+  .hero { min-height: clamp(440px, 40vw, 600px); align-content: center; padding: 24px 0; grid-template-columns: auto minmax(0, 46%); }
+  .hero > .hero-art { top: 0; bottom: 0; height: 100%; right: calc(50% - 50vw); width: auto; aspect-ratio: 4 / 3; max-width: 62vw;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to top, transparent 0%, #000 18%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to top, transparent 0%, #000 18%); }
+  .hero h1 { font-size: clamp(56px, 7vw, 96px); }
+  .hero-crest { width: clamp(110px, 12vw, 160px); }
+}
