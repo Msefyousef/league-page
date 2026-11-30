@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: { remotePatterns: [{ protocol: 'https', hostname: 'sleepercdn.com' }] },
-  outputFileTracingIncludes: { '/rules': ['./content/**'], '/nfif/rules': ['./content/**'] },
+  outputFileTracingIncludes: { '/rules': ['./content/**'], '/nfif/rules': ['./content/**'], '/api/commissioner': ['./content/**'] },
   async redirects() {
     return [
       { source: '/tank-watch', destination: '/nfif/draft', permanent: false },

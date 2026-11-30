@@ -87,8 +87,9 @@ export default async function Home() {
       <section className="section show-card" aria-labelledby="show-h">
         <Image src="/art/show-logo.webp" alt="" width={280} height={258} />
         <div>
+          <span className="muted small">From the archives</span>
           <h2 id="show-h">The No Friends Fantasy Football Show</h2>
-          <p className="muted">Big Blue (#80) and Fuzz (#5) break down the league, the waiver wire and whoever deserves to get roasted this week. Sleepers, trades and plenty of Malukee.</p>
+          <p className="muted">Big Blue (#80) and Fuzz (#5) ran it for a few episodes. Short run, long memory: some of those calls are still aging like fine wine years later.</p>
         </div>
       </section>
 

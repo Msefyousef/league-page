@@ -29,6 +29,7 @@ export default function NfifLayout({ children }) {
         <LeagueSwitcher current="nfif" />
         <nav className="topnav global" aria-label="All leagues">
           <NavLink href="/" exact>New Era home</NavLink>
+          <NavLink href="/commissioner">AI Commissioner</NavLink>
           <NavLink href="/rules">Rulebook</NavLink>
           <NavLink href="/hall">Hall of Kangaroos</NavLink>
           <NavLink href="/purge" className="purge-link">The Purge</NavLink>

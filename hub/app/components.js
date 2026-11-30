@@ -76,11 +76,13 @@ export const NFIF_SECTIONS = [
   { href: '/nfif/draft', emoji: '🎯', title: 'Draft & Tank Watch', desc: 'Who picks first in 2027, plus every past draft' },
   { href: '/nfif/rivalries', emoji: '🥊', title: 'Rivalries', desc: 'Any two managers, their whole head-to-head history' },
   { href: '/nfif/history', emoji: '🏆', title: 'History', desc: 'Champions, the record book and manager careers' },
-  { href: '/nfif/rules', emoji: '📜', title: 'League Rules', desc: 'NFIF rulings, draft order and lineup rules' },
+  { href: '/nfif/rules', emoji: '📜', title: 'League Rules', desc: 'NFIF rulings, scoring, draft order and lineup rules' },
+  { href: '/commissioner', emoji: '⚖️', title: 'AI Commissioner', desc: 'Ask any rules question' },
 ];
 
 export const GLOBAL_SECTIONS = [
   { href: '/', emoji: '🏠', title: 'New Era home', desc: 'Pick a different league' },
+  { href: '/commissioner', emoji: '⚖️', title: 'AI Commissioner', desc: 'Ask any rules question, get the answer with the section number' },
   { href: '/rules', emoji: '📖', title: 'Rulebook', desc: 'The official New Era handbook, all leagues' },
   { href: '/hall', emoji: '⭐', title: 'Hall of Kangaroos', desc: 'Every champion since 2010' },
   { href: '/purge', emoji: '🎭', title: 'The Purge', desc: 'The live drum draw' },
