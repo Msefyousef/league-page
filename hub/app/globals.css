@@ -502,5 +502,5 @@ html { scroll-padding-top: 90px; }
 .crew { margin: 8px 0 0; }
 .crew img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); display: block; }
 .show-card { display: grid; gap: 18px; align-items: center; padding: 22px; border-radius: 20px; background: radial-gradient(400px 200px at 0% 0%, rgba(74,120,255,.18), transparent 70%), var(--field); border: 1px solid var(--line); }
-.show-card img { width: 200px; height: auto; }
+.show-card img { width: 200px; height: auto; background: #f4f6fb; border-radius: 16px; padding: 12px; }
 @media (min-width: 760px) { .show-card { grid-template-columns: 240px 1fr; } .show-card img { width: 240px; } }
