@@ -31,6 +31,10 @@ export default async function Home() {
         </div>
       </section>
 
+      <figure className="crew">
+        <Image src="/art/crew.webp" alt="The New Era crew in their jerseys, lined up with the original NE2K trophy and the No Friends in Fantasy sign" width={1600} height={1200} sizes="(max-width: 1120px) 100vw, 1120px" />
+      </figure>
+
       <section className="section" id="leagues" aria-labelledby="pick-h">
         <h2 id="pick-h">Pick your league</h2>
         <Link href="/nfif" className="league-main">
@@ -77,6 +81,14 @@ export default async function Home() {
             <span className="muted">Recaps, matchups of the week, trade alerts, report cards and Friday giving posts.</span>
             <span className="btn ghost">Open Instagram</span>
           </a>
+        </div>
+      </section>
+
+      <section className="section show-card" aria-labelledby="show-h">
+        <Image src="/art/show-logo.webp" alt="" width={280} height={258} />
+        <div>
+          <h2 id="show-h">The No Friends Fantasy Football Show</h2>
+          <p className="muted">Big Blue (#80) and Fuzz (#5) break down the league, the waiver wire and whoever deserves to get roasted this week. Sleepers, trades and plenty of Malukee.</p>
         </div>
       </section>
 
