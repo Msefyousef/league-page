@@ -620,3 +620,5 @@ html, body { overflow-x: clip; }
 }
 .era-story .story-cols { position: relative; z-index: 1; }
 @media (min-width: 1300px) { .era-story .field-art { width: 1300px; margin-left: calc(50% - 650px); } }
+
+.era-story .field-art { margin-top: -20px; }
