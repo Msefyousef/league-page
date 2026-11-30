@@ -15,8 +15,12 @@ const legacy = [
   { year: 2014, champ: 'Pepi' },
   { year: 2015, champ: 'Khader' },
   { year: 2016, champ: 'Ablava' },
-  { year: 2017, champ: null },
-  { year: 2018, champ: null },
+  { year: 2017, champ: 'Mike' },
+  { year: 2018, champ: 'Damen' },
+];
+
+const onlyKangaroos = [
+  { year: 2025, champ: 'Robbie' },
 ];
 
 const kangaroo = [
@@ -24,9 +28,8 @@ const kangaroo = [
   { year: 2020, champ: 'Khader Mustafa', team: 'Diggs!!!' },
   { year: 2021, champ: 'Tarik Kanan (TK)', team: 'Don Corleone' },
   { year: 2022, champ: 'Damen Mustafa', team: 'Dame Time' },
-  { year: 2023, champ: null },
-  { year: 2024, champ: null },
-  { year: 2025, champ: null },
+  { year: 2024, champ: 'Ehmed' },
+  { year: 2025, champ: null, note: 'Scandal. The league broke up; no Kangaroo crowned.' },
 ];
 
 function Era({ title, note, rows }) {
@@ -43,7 +46,7 @@ function Era({ title, note, rows }) {
             {rows.map((r) => (
               <tr key={r.year} className="champ-row">
                 <td>{r.year}</td>
-                <td className={r.champ ? '' : 'missing'}>{r.champ || 'Plate not entered yet'}</td>
+                <td className={r.champ ? '' : 'missing'}>{r.champ || r.note || 'Plate not entered yet'}</td>
                 <td className="muted">{r.team || ''}</td>
               </tr>
             ))}
@@ -73,6 +76,7 @@ export default async function Hall() {
       <div className="hall">
         <Era title="New Era legacy tags" note="The original trophy: silver football, rainbow base, engraved plates." rows={legacy} />
         <Era title="The NE2K Kangaroo" note="After the Megatron takeover: black and purple graffiti, hand-lettered plates." rows={kangaroo} />
+        <Era title="Only Kangaroos" note="The guillotine league on Yahoo: last team standing takes it." rows={onlyKangaroos} />
       </div>
       {nfif.length > 0 && (
         <section className="section" aria-labelledby="nfif-h">
