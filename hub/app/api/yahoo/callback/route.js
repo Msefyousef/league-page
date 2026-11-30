@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { exchangeCode, loadToken } from '@/lib/yahoo';
+import { exchangeCode, loadToken, yahooLeagues } from '@/lib/yahoo';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,8 +14,12 @@ export async function GET(req) {
   const state = req.nextUrl.searchParams.get('state');
   const expected = req.cookies.get('yahoo_state')?.value;
   if (!code || !state || state !== expected) return back('error=state');
-  // Only the first approval is kept, so nobody else can swap in their own Yahoo account later.
-  if (await loadToken()) return back('already=1');
+  // A working connection is never replaced, so nobody else can swap in their own Yahoo account.
+  // A broken one (Yahoo refusing fantasy data) can be redone.
+  if (await loadToken()) {
+    const works = await yahooLeagues().then(() => true).catch(() => false);
+    if (works) return back('already=1');
+  }
   try {
     await exchangeCode(code);
     return back('ok=1');
