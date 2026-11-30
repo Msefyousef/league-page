@@ -1,0 +1,83 @@
+// Yahoo Fantasy connection: one-time approval by the Game Warden, then the site refreshes access on its own.
+import { get, put } from '@vercel/blob';
+
+export const REDIRECT_URI = 'https://nofriendsinfantasy.com/api/yahoo/callback';
+const TOKEN_PATH = 'yahoo/token.json';
+
+export const clientId = () => process.env.YAHOO_CLIENT_ID || process.env.Yahoo_Client_ID || '';
+const clientSecret = () => process.env.YAHOO_CLIENT_SECRET || process.env.Yahoo_Client_Secret || '';
+
+export function authUrl(state) {
+  const p = new URLSearchParams({ client_id: clientId(), redirect_uri: REDIRECT_URI, response_type: 'code', state, language: 'en-us' });
+  return `https://api.login.yahoo.com/oauth2/request_auth?${p}`;
+}
+
+async function tokenRequest(params) {
+  const basic = Buffer.from(`${clientId()}:${clientSecret()}`).toString('base64');
+  const res = await fetch('https://api.login.yahoo.com/oauth2/get_token', {
+    method: 'POST',
+    headers: { Authorization: `Basic ${basic}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ redirect_uri: REDIRECT_URI, ...params }),
+    cache: 'no-store',
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.access_token) throw new Error(`Yahoo token request failed (${res.status}${data.error ? `: ${data.error}` : ''})`);
+  return data;
+}
+
+export async function loadToken() {
+  try {
+    const r = await get(TOKEN_PATH, { access: 'private', useCache: false });
+    if (r?.statusCode !== 200) return null;
+    return JSON.parse(await new Response(r.stream).text());
+  } catch {
+    return null;
+  }
+}
+
+async function saveToken(t) {
+  await put(TOKEN_PATH, JSON.stringify(t), { access: 'private', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json' });
+}
+
+export async function exchangeCode(code) {
+  const d = await tokenRequest({ grant_type: 'authorization_code', code });
+  const t = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Date.now() + (d.expires_in - 120) * 1000, guid: d.xoauth_yahoo_guid || null, connected_at: Date.now() };
+  await saveToken(t);
+  return t;
+}
+
+async function accessToken() {
+  let t = await loadToken();
+  if (!t) throw new Error('Yahoo is not connected yet');
+  if (Date.now() < t.expires_at) return t.access_token;
+  const d = await tokenRequest({ grant_type: 'refresh_token', refresh_token: t.refresh_token });
+  t = { ...t, access_token: d.access_token, refresh_token: d.refresh_token || t.refresh_token, expires_at: Date.now() + (d.expires_in - 120) * 1000 };
+  await saveToken(t);
+  return t.access_token;
+}
+
+// Raw Yahoo Fantasy API call, JSON format. `path` is everything after /fantasy/v2/.
+export async function yahoo(path, revalidate = 600) {
+  const token = await accessToken();
+  const sep = path.includes('?') ? '&' : '?';
+  const res = await fetch(`https://fantasysports.yahooapis.com/fantasy/v2/${path}${sep}format=json`, {
+    headers: { Authorization: `Bearer ${token}` },
+    next: { revalidate },
+  });
+  if (!res.ok) throw new Error(`Yahoo answered ${res.status} for ${path}`);
+  return res.json();
+}
+
+// Yahoo wraps objects as arrays of single-key objects; merge them into one plain object.
+export function flat(x) {
+  if (!Array.isArray(x)) return x;
+  const out = {};
+  for (const part of x.flat()) if (part && typeof part === 'object' && !Array.isArray(part)) Object.assign(out, part);
+  return out;
+}
+
+// Yahoo "collections" are objects keyed "0","1",... plus "count".
+export function list(coll, key) {
+  if (!coll) return [];
+  return Object.keys(coll).filter((k) => k !== 'count').map((k) => coll[k][key]);
+}
