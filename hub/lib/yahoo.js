@@ -2,13 +2,14 @@
 import { get, put } from '@vercel/blob';
 
 export const REDIRECT_URI = 'https://nofriendsinfantasy.com/api/yahoo/callback';
-const TOKEN_PATH = 'yahoo/token.json';
+// v2: tokens issued with the fantasy read scope. The first token (no scope) is ignored.
+const TOKEN_PATH = 'yahoo/token-v2.json';
 
 export const clientId = () => process.env.YAHOO_CLIENT_ID || process.env.Yahoo_Client_ID || '';
 const clientSecret = () => process.env.YAHOO_CLIENT_SECRET || process.env.Yahoo_Client_Secret || '';
 
 export function authUrl(state) {
-  const p = new URLSearchParams({ client_id: clientId(), redirect_uri: REDIRECT_URI, response_type: 'code', state, language: 'en-us' });
+  const p = new URLSearchParams({ client_id: clientId(), redirect_uri: REDIRECT_URI, response_type: 'code', scope: 'fspt-r', state, language: 'en-us' });
   return `https://api.login.yahoo.com/oauth2/request_auth?${p}`;
 }
 
