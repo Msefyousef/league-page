@@ -81,3 +81,21 @@ export function list(coll, key) {
   if (!coll) return [];
   return Object.keys(coll).filter((k) => k !== 'count').map((k) => coll[k][key]);
 }
+
+// Every NFL league on the connected Yahoo account, newest season first.
+export async function yahooLeagues() {
+  const j = await yahoo('users;use_login=1/games;game_codes=nfl/leagues', 3600);
+  const games = j.fantasy_content.users['0'].user[1].games;
+  const out = [];
+  for (const k of Object.keys(games).filter((x) => x !== 'count')) {
+    const g = games[k].game;
+    const info = Array.isArray(g) ? g[0] : g;
+    const ls = Array.isArray(g) && g[1] ? g[1].leagues : null;
+    if (!ls) continue;
+    for (const lk of Object.keys(ls).filter((x) => x !== 'count')) {
+      const l = ls[lk].league[0];
+      out.push({ season: info.season, key: l.league_key, name: l.name, teams: l.num_teams, scoring: l.scoring_type, finished: !!l.is_finished, week: l.current_week, url: l.url, renew: l.renew || null });
+    }
+  }
+  return out.sort((a, b) => Number(b.season) - Number(a.season));
+}
