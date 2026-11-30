@@ -564,3 +564,8 @@ a.show-card:hover { border-color: var(--accent); }
   .hero { min-height: clamp(560px, 62vw, 720px); padding-bottom: 8px; }
   .hero > .hero-art { right: calc(50% - 50vw); width: min(82vw, 1150px); bottom: auto; height: 82%; background-position: 50% 35%; }
 }
+html, body { overflow-x: clip; }
+.hero { overflow: visible; }
+@media (min-width: 860px) {
+  .hero > .hero-art { background-size: auto 100%; background-position: right top; }
+}
