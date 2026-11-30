@@ -602,3 +602,9 @@ html, body { overflow-x: clip; }
     mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(to top, transparent 0%, #000 16%);
     mask-composite: intersect; }
 }
+@media (min-width: 860px) {
+  .hero2-art {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 90%, transparent 100%), linear-gradient(to top, transparent 0%, #000 16%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 90%, transparent 100%), linear-gradient(to top, transparent 0%, #000 16%);
+  }
+}
