@@ -74,6 +74,7 @@ export default async function Hall() {
           <p className="lede">Every champion takes the title of Kangaroo. The trophy has worn three forms; the plates from the first era now ride along as New Era legacy tags.</p>
         </div>
       </section>
+      <a className="btn ghost" href="/gallery" style={{ marginBottom: 24 }}>See the trophy and art gallery</a>
       <div className="hall">
         <Era title="New Era legacy tags" note="The original trophy: silver football, rainbow base, engraved plates." rows={legacy} art="/art/trophy-original.webp" />
         <Era title="The NE2K Kangaroo" note="After the Megatron takeover: black and purple graffiti, hand-lettered plates." rows={kangaroo} art="/art/trophy-kangaroo.webp" />

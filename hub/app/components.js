@@ -83,5 +83,6 @@ export const GLOBAL_SECTIONS = [
   { href: '/', emoji: '🏠', title: 'New Era home', desc: 'Pick a different league' },
   { href: '/rules', emoji: '📖', title: 'Rulebook', desc: 'The official New Era handbook, all leagues' },
   { href: '/hall', emoji: '⭐', title: 'Hall of Kangaroos', desc: 'Every champion since 2010' },
+  { href: '/gallery', emoji: '🖼️', title: 'Gallery', desc: 'Trophies, logos and season art through the years' },
   { href: '/purge', emoji: '🎭', title: 'The Purge', desc: 'The live drum draw' },
 ];
