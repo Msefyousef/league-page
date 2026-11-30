@@ -48,7 +48,8 @@ export async function POST(req) {
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({
         model: process.env.COMMISSIONER_MODEL || 'claude-haiku-5-5',
-        max_tokens: 600,
+        max_tokens: 1500,
+        thinking: { type: 'disabled' },
         system: [{ type: 'text', text: SYSTEM(loadRulebook().full), cache_control: { type: 'ephemeral' } }],
         messages: [{ role: 'user', content: q }],
       }),
@@ -60,6 +61,10 @@ export async function POST(req) {
     }
     const data = await res.json();
     const answer = (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim();
+    if (!answer) {
+      console.error('AI Commissioner: empty answer', data.stop_reason, JSON.stringify((data.content || []).map((c) => c.type)));
+      throw new Error('empty answer');
+    }
     return Response.json({ mode: 'ai', answer, matches });
   } catch (e) {
     console.error('AI Commissioner failed:', e.message);
